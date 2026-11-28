@@ -7,20 +7,30 @@ The local prototype works without an API key for its three prepared examples. Wi
 ## Connect your OpenAI API credit
 
 1. Create an API key in your OpenAI API account. ChatGPT subscriptions and API billing are separate; the key must belong to an API account with billing/credit enabled.
-2. Open a terminal in this project folder and start the app:
+2. Open PowerShell in this project folder and install or update the YouTube processing packages:
 
-   ```sh
-   python3 server.py
+   ```powershell
+   python -m pip install --upgrade -r requirements.txt
    ```
 
-3. When prompted, paste the key into the terminal. Input is hidden as you type. Press Enter on an empty prompt to use demo mode instead.
-4. Open http://localhost:8000. The key stays in the server process and is sent only to the OpenAI API. It is not saved in the project. Do not paste it into `index.html`, commit it, or share it with teammates. Each research request uses API credit, including web search.
+3. Start the app:
 
-To use a different available model, set `OPENAI_MODEL` before starting the server, for example `export OPENAI_MODEL="gpt-4.1-mini"`.
+   ```powershell
+   python server.py
+   ```
+
+4. If `OPENAI_API_KEY` is not already set in that terminal, the server asks for it securely at startup. Type the key at the prompt; input is hidden. Press Enter on an empty prompt to use demo mode. The key stays in the server process and is not saved in the project. Do not paste it into `index.html`, commit it, or share it. Each research request uses API credit, including web search.
+5. Open http://localhost:8000.
+
+To use a different available model, set `OPENAI_MODEL` before starting the server, for example `$env:OPENAI_MODEL = "gpt-4.1-mini"` in PowerShell.
+
+Paste a YouTube Shorts, watch, or `youtu.be` link into the claim box. The app tries available captions first, then transcribes the audio. If neither is available, it samples up to eight frames and asks the vision model to read visible text and describe relevant health content. Audio transcription and image analysis use API credit in addition to claim research. Private, age-restricted, or unavailable videos may still fail; frame sampling can also miss fast changes or small text.
+
+YouTube download support also needs Node.js 22 or newer available in PowerShell so `yt-dlp` can solve YouTube's current JavaScript challenge. The server uses Node automatically when it is on `PATH`.
 
 ## Demo mode
 
-Without an API key, the three prepared example claims demonstrate the evidence assessment, uncertainty, source links, and copyable kind reply. Other claims are not assigned a verdict. Image upload currently previews the file; OCR and video/social-link extraction are not implemented. For the hackathon demo, paste the claim text from the post or use a prepared example.
+Without an API key, the three prepared example claims demonstrate the evidence assessment, uncertainty, source links, and copyable kind reply. Other claims are not assigned a verdict. Image upload currently previews the file and does not perform OCR. For the hackathon demo, paste the claim text from the post or use a prepared example.
 
 ## Hosting
 
