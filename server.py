@@ -2,6 +2,7 @@
 """Tiny local backend for ClearHealth. Keeps OPENAI_API_KEY off the browser."""
 import json
 import os
+from getpass import getpass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -107,6 +108,11 @@ Do not diagnose, recommend treatments or medication, or present this as personal
 
 
 if __name__ == "__main__":
+    if not os.getenv("OPENAI_API_KEY"):
+        entered_key = getpass("OpenAI API key (press Enter to use demo mode): ").strip()
+        if entered_key:
+            os.environ["OPENAI_API_KEY"] = entered_key
     port = int(os.getenv("PORT", "8000"))
-    print(f"ClearHealth running at http://localhost:{port}")
+    mode = "live research enabled" if os.getenv("OPENAI_API_KEY") else "demo mode (no API key)"
+    print(f"ClearHealth running at http://localhost:{port} — {mode}")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
