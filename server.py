@@ -33,8 +33,10 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent
 API_URL = "https://api.openai.com/v1/responses"
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
-MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-MAX_REQUEST_BYTES = 15_000_000
+# Vercel's standard function request limit is 4.5 MB. Base64 encoding and JSON
+# add overhead, so cap uploads at 3 MB to keep the complete request below it.
+MAX_UPLOAD_BYTES = 3 * 1024 * 1024
+MAX_REQUEST_BYTES = 4_400_000
 UPLOAD_TYPES = {
     ".jpg": ("image/jpeg", b"\xff\xd8\xff"),
     ".jpeg": ("image/jpeg", b"\xff\xd8\xff"),
@@ -202,7 +204,7 @@ def parse_attachment(raw_attachment):
     except Exception as exc:
         raise ValueError("The uploaded file could not be read.") from exc
     if not file_bytes or len(file_bytes) > MAX_UPLOAD_BYTES:
-        raise ValueError("The uploaded file must be smaller than 10 MB.")
+        raise ValueError("The uploaded file must be smaller than 3 MB.")
     signatures = signature if isinstance(signature, tuple) else (signature,)
     if not any(file_bytes.startswith(item) for item in signatures):
         raise ValueError("The uploaded file content does not match its file type.")

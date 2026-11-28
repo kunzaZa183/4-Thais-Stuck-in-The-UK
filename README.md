@@ -32,6 +32,12 @@ YouTube download support also needs Node.js 22 or newer available in PowerShell 
 
 Without an API key, the three prepared example claims demonstrate the evidence assessment, uncertainty, source links, and copyable kind reply. Other claims and image uploads require a configured API key. For the hackathon demo, paste the claim text from the post or use a prepared example.
 
-## Hosting
+## Deploy on Vercel
 
-This backend is intended for local use. Do not deploy it publicly with your personal API key. A shared deployment needs a protected server-side secret, request limits/authentication, and an agreed billing owner.
+The repository includes Vercel Python function routes for `/api/status` and `/api/research`; Vercel serves `index.html` as the static site. To deploy:
+
+1. Push this repository to GitHub and import it from [Vercel](https://vercel.com/new).
+2. In the Vercel project's **Settings → Environment Variables**, add `OPENAI_API_KEY` for Production (and Preview if you want preview deployments to run live research). Enter your key in Vercel's secret field; never put it in a project file or frontend code. The key is kept on the server, and each analysis uses your OpenAI API credit.
+3. Deploy or redeploy the project. No build command or output directory is needed.
+
+Uploads are limited to 3 MB so the base64 encoded file and JSON request fit Vercel's standard function request limit. Research functions are configured for up to 60 seconds; unusually slow API or video requests may time out. YouTube caption retrieval may work, but audio transcription and sampled-frame fallback depend on external download and media tools that Vercel may not provide, so pasted claims and image/PDF analysis are the reliable hosted features.
