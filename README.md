@@ -24,13 +24,13 @@ The local prototype works without an API key for its three prepared examples. Wi
 
 To use a different available model, set `OPENAI_MODEL` before starting the server, for example `$env:OPENAI_MODEL = "gpt-4.1-mini"` in PowerShell.
 
-Paste a YouTube Shorts, watch, or `youtu.be` link into the claim box. The app tries available captions first, then transcribes the audio. If neither is available, it samples up to eight frames and asks the vision model to read visible text and describe relevant health content. Audio transcription and image analysis use API credit in addition to claim research. Private, age-restricted, or unavailable videos may still fail; frame sampling can also miss fast changes or small text.
+Paste a YouTube Shorts, watch, or `youtu.be` link into the claim box. The app tries available captions first, then transcribes the audio. If neither is available, it samples up to eight frames and asks the vision model to read visible text and describe relevant health content. You can also attach a JPG, PNG, WEBP, GIF, or PDF and optionally type a question about it. When you press Analyze, the file is sent to OpenAI with the claim for visual and text analysis. Uploaded image and PDF contents use API credit in addition to claim research. Private, age-restricted, or unavailable videos may still fail; frame sampling can also miss fast changes or small text.
 
 YouTube download support also needs Node.js 22 or newer available in PowerShell so `yt-dlp` can solve YouTube's current JavaScript challenge. The server uses Node automatically when it is on `PATH`.
 
 ## Demo mode
 
-Without an API key, the three prepared example claims demonstrate the evidence assessment, uncertainty, source links, and copyable kind reply. Other claims are not assigned a verdict. Image upload currently previews the file and does not perform OCR. For the hackathon demo, paste the claim text from the post or use a prepared example.
+Without an API key, the three prepared example claims demonstrate the evidence assessment, uncertainty, source links, and copyable kind reply. Other claims and image uploads require a configured API key. For the hackathon demo, paste the claim text from the post or use a prepared example.
 
 ## Hosting
 
