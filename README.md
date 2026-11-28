@@ -1,6 +1,8 @@
 # ClearHealth
 
-Local prototype with a Python backend. The backend keeps the OpenAI API key out of browser code and uses the Responses API with web search for cited research.
+ClearHealth is a family-friendly health-claim explainer: it assesses evidence without forcing a true/false answer, explains uncertainty, and offers a kind reply people can share. It is designed around health posts that move through family chats in Thailand.
+
+The local prototype works without an API key for its three prepared examples. With an API key, the Python backend uses the OpenAI Responses API and web search to research other claims and return cited sources.
 
 ## Connect your OpenAI API credit
 
@@ -23,7 +25,7 @@ To use a different available model, set `OPENAI_MODEL` before starting the serve
 
 ## Demo mode
 
-Without an API key the API-backed research action returns a setup message. The three prepared example claims remain in the source as demo material, but arbitrary claims are not presented as verified. Image upload currently previews the file; OCR and image analysis are not implemented.
+Without an API key, the three prepared example claims demonstrate the evidence assessment, uncertainty, source links, and copyable kind reply. Other claims are not assigned a verdict. Image upload currently previews the file; OCR and video/social-link extraction are not implemented. For the hackathon demo, paste the claim text from the post or use a prepared example.
 
 ## Hosting
 
